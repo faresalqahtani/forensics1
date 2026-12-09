@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 3 · Hard Disks and File Systems</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="chapter1.html">Ch 1</a><a href="chapter2.html">Ch 2</a><a class="on" href="chapter3.html">Ch 3</a><a href="chapter4.html">Ch 4</a><a href="chapter5.html">Ch 5</a><a href="final.html">Final exam</a></nav>
+<main>
+<h1>Chapter 3 · Understanding Hard Disks and File Systems</h1>
+<p class="sub">Module 03 · drives, how data is laid out, booting, and the file systems of Windows, Linux and macOS.</p>
+
+<div class="card toc">
+<a href="#hdd">1. Hard disk drives</a><br>
+<a href="#ssd">2. SSDs and interfaces</a><br>
+<a href="#logical">3. Clusters and slack space</a><br>
+<a href="#mbr">4. MBR, partitions, BPB</a><br>
+<a href="#gpt">5. GUID and GPT</a><br>
+<a href="#boot">6. Booting</a><br>
+<a href="#win">7. Windows: FAT and NTFS</a><br>
+<a href="#linux">8. Linux file systems</a><br>
+<a href="#mac">9. macOS file systems</a><br>
+<a href="#tools">10. Analysis tools</a><br>
+<a href="#quiz">Quiz</a>
+</div>
+
+<h2 id="hdd">1. Hard disk drives (HDD)</h2>
+<p>An HDD is <b>non-volatile</b> storage that records data <b>magnetically</b> on metal platters. Higher <b>RPM</b> (revolutions per minute) = faster read/write.</p>
+<p><b>Parts:</b> platters, spindle, slider and head, actuator, actuator arm, actuator axis, power connector, jumper pins, SCSI connector.</p>
+<h3>Layout terms</h3>
+<ul>
+<li><b>Track:</b> a concentric circle on a platter where data is stored. Numbered from <b>0 at the outer edge</b> toward the center.</li>
+<li><b>Cylinder:</b> all tracks at the same head position across every platter (the heads move together in a <b>head stack assembly</b>), so locations are often given by cylinder number.</li>
+<li><b>Sector:</b> the <b>smallest physical</b> storage unit. 512 bytes (HDD), 2048 bytes (CD/DVD), 4096 bytes (newer HDDs).</li>
+<li>Files are best stored <b>contiguously</b>. A 600-byte file needs two 512-byte sectors.</li>
+</ul>
+<h3>4K sectors (Advanced Format)</h3>
+<p>Merges <b>eight 512-byte sectors into one 4096-byte sector</b>. Fewer gaps, sync and address marks, and one shared error-correction (ECC) block = better format efficiency.</p>
+<h3>Data density</h3>
+<p>Data is recorded with <b>zoned bit recording</b> (multiple zone recording): tracks are grouped into zones by distance from the center, and each zone gets a set number of sectors per track (outer zones hold more).</p>
+<ul>
+<li><b>Track density:</b> space between tracks</li>
+<li><b>Areal density:</b> bits per square inch</li>
+<li><b>Bit density:</b> bits per unit length of track</li>
+</ul>
+<h3>CHS addressing and capacity</h3>
+<p><b>CHS</b> = Cylinder (radius), Head (platter side), Sector (angular position).</p>
+<div class="card"><b>Capacity = cylinders × heads × sectors per track × bytes per sector</b><br>16,384 × 80 × 63 × 512 = <b>42,278,584,320 bytes</b> (about 42 GB)</div>
+<h3>Performance</h3>
+<ul>
+<li><b>Data rate:</b> bytes per second the disk sends to the CPU</li>
+<li><b>Seek time:</b> time to send the first byte of a requested file to the CPU</li>
+</ul>
+
+<h2 id="ssd">2. Solid-state drives (SSD) and interfaces</h2>
+<p>An SSD is non-volatile storage using <b>NAND flash</b> chips. No moving parts, so it's faster than an HDD.</p>
+<ul>
+<li><b>NAND flash:</b> main storage, made of floating-gate transistors that keep charge without power</li>
+<li><b>Controller:</b> processor that bridges flash and host, running firmware</li>
+<li><b>DRAM:</b> volatile cache for faster read/write</li>
+<li><b>Host interface:</b> SATA, PCIe, SCSI, etc.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Interface</th><th>Key point</th></tr>
+<tr><td>ATA / PATA (IDE / EIDE)</td><td>ATA is the official ANSI name for IDE; parallel signaling</td></tr>
+<tr><td>SATA (AHCI)</td><td>Serial successor of ATA</td></tr>
+<tr><td>SCSI</td><td>ANSI standard, parallel bus, connects multiple peripherals</td></tr>
+<tr><td>SAS (Serial Attached SCSI)</td><td>Serial successor of SCSI, for enterprise</td></tr>
+<tr><td>PCIe SSD</td><td>High-speed serial expansion card with flash connected directly to the motherboard</td></tr>
+</table></div>
+
+<h2 id="logical">3. Logical structure: clusters and slack space</h2>
+<p>The <b>logical structure</b> = the file system and software that control access to the disk. It affects performance, consistency, expandability and compatibility.</p>
+<h3>Clusters</h3>
+<ul>
+<li>The <b>smallest logical</b> storage unit: a group of sectors</li>
+<li>Also called <b>allocation units</b> (assigning files to clusters is "allocation")</li>
+<li>Cluster size depends on partition size and file system</li>
+<li><b>Large clusters:</b> less fragmentation, but more wasted (unused) space in each cluster</li>
+</ul>
+<h3>Lost clusters</h3>
+<p>Clusters marked <b>used</b> but not assigned to any file. A <b>FAT logical error</b> (not physical), usually from interrupted activity such as a file not closed properly. <b>CHKDSK</b> finds and fixes them.</p>
+<h3>Slack space</h3>
+<p>The space between the <b>end of a file and the end of its cluster</b>. Example: 32 KB cluster, 10 KB file → <b>22 KB slack</b>. It may still hold old data, which is valuable evidence.</p>
+
+<h2 id="mbr">4. MBR, partitions and BPB</h2>
+<h3>Master Boot Record (MBR)</h3>
+<p>The <b>first sector (sector zero)</b>, 512 bytes. It holds the partition table, bootstraps the OS, and identifies the disk with a <b>32-bit disk signature</b>.</p>
+<div class="tbl"><table>
+<tr><th>Part</th><th>Size</th><th>Job</th></tr>
+<tr><td>Master boot code (bootstrap)</td><td>446 bytes</td><td>Loads the OS into memory</td></tr>
+<tr><td>Partition table</td><td>64 bytes</td><td>Data on all partitions</td></tr>
+<tr><td>Disk signature</td><td>2 bytes</td><td>At the end; needed by BIOS at boot</td></tr>
+</table></div>
+<div class="tip"><b>Check:</b> 446 + 64 + 2 = 512 bytes.</div>
+<h3>Partitions</h3>
+<p>Logical divisions of a drive (same process on HDD and SSD).</p>
+<ul>
+<li><b>Primary partition:</b> holds the OS and boot information. In MS-DOS and early Windows, C: had to be primary.</li>
+<li><b>Extended partition:</b> logical drive holding data and files.</li>
+</ul>
+<h3>BIOS Parameter Block (BPB)</h3>
+<ul>
+<li>A data structure in the <b>partition boot sector</b></li>
+<li>Describes the volume's physical layout (heads, track size, etc.)</li>
+<li>Its length differs for FAT16, FAT32 and NTFS</li>
+<li>Helps investigators <b>locate the file table</b>. FAT32's BPB includes the root directory cluster, volume serial number, volume label and file-system type; NTFS's includes the first cluster of the MFT and of the MFT mirror</li>
+</ul>
+
+<h2 id="gpt">5. GUID and GPT</h2>
+<h3>GUID (Globally Unique Identifier)</h3>
+<p>A <b>128-bit</b> unique number, shown as <b>32 hex digits</b> in hyphen-separated groups. Used for:</p>
+<ul><li>COM DLLs in the Windows Registry</li><li>Primary keys in databases</li><li>Tracking a browser session</li><li>Identifying Windows user accounts</li></ul>
+<h3>GPT (GUID Partition Table)</h3>
+<p><b>UEFI</b> (Unified Extensible Firmware Interface) replaces legacy BIOS and uses GPT instead of MBR.</p>
+<ul>
+<li>Layout: <b>LBA 0</b> protective MBR → <b>LBA 1</b> primary GPT header → <b>LBA 2–33</b> partition entries → partitions → backup entries and <b>secondary GPT header</b> at the end of the disk</li>
+<li>Up to <b>128 partitions</b>, <b>64-bit LBAs</b> (Logical Block Addresses)</li>
+<li>Max partition size from <b>2 TiB to 8 ZiB</b></li>
+<li><b>Primary and backup</b> partition tables for redundancy</li>
+</ul>
+<h3>GPT forensics</h3>
+<ul>
+<li>MBR disk converted to GPT → sector zero usually overwritten with a <b>protective MBR</b>; search for old file systems to recover data</li>
+<li>GPT disk converted to MBR → GPT header and tables <b>may remain</b>, depending on the tool</li>
+<li>Deletion tools may remove only the protective MBR, which can be rebuilt</li>
+<li>If <b>all fields of an entry are zeroed</b>, the entry is unused and recovery is not possible</li>
+<li>GUIDs identify disks and partitions; decode them with tools such as <code>uuid</code></li>
+<li><b>Hiding places:</b> inter-partition gaps, unpartitioned space at the end, the GPT header, reserved areas</li>
+</ul>
+
+<h2 id="boot">6. The booting process</h2>
+<p>Booting = loading the OS from disk into <b>RAM</b>.</p>
+<ul><li><b>Cold (hard) boot:</b> starting from powered off</li><li><b>Warm (soft) boot:</b> restarting a running computer (e.g., after an error or update)</li></ul>
+<h3>Essential Windows system files</h3>
+<div class="tbl"><table>
+<tr><th>File</th><th>Role</th></tr>
+<tr><td>Ntoskrnl.exe</td><td>Executive and kernel</td></tr>
+<tr><td>Ntkrnlpa.exe</td><td>Kernel with Physical Address Extension (PAE) support</td></tr>
+<tr><td>Hal.dll</td><td>Hardware abstraction layer</td></tr>
+<tr><td>Win32k.sys</td><td>Kernel-mode part of the Win32 subsystem</td></tr>
+<tr><td>Ntdll.dll</td><td>Internal support functions and system service stubs</td></tr>
+<tr><td>Kernel32.dll, Advapi32.dll, User32.dll, Gdi32.dll</td><td>Win32 subsystem DLLs</td></tr>
+</table></div>
+<h3>Windows: BIOS-MBR</h3>
+<p>Used by Windows XP, Vista, 7. Windows 8 and later can use BIOS-MBR <b>or</b> UEFI-GPT.</p>
+<p>BIOS → <b>MBR</b> → VBR (volume boot record) → <b>BOOTMGR.EXE</b> (reads <b>BCD</b>, Boot Configuration Data) → <b>WINLOAD.EXE</b> (or WINRESUME.EXE when resuming) → <b>NTOSKRNL.EXE</b> + HAL.DLL → SMSS.EXE → WINLOGON.EXE / LSASS.EXE</p>
+<h3>Windows: UEFI-GPT</h3>
+<p>UEFI phases: <b>SEC</b> (security, initialize firmware) → <b>PEI</b> (pre-EFI, low-level hardware) → <b>DXE</b> (load EFI drivers) → <b>BDS</b> (boot device selection, finds GPT/MBR and boot loader) → <b>RT</b> (runtime, OS takes over).</p>
+<h3>Identifying MBR vs GPT</h3>
+<ul>
+<li>PowerShell: <code>Get-GPT</code> (needs <code>-Path \\.\PHYSICALDRIVE1</code>; on an MBR disk it errors and suggests Get-MBR), <code>Get-BootSector</code> (reads the first sector and decides MBR or GPT), <code>Get-PartitionTable</code> (returns PartitionEntry or GuidPartitionTableEntry objects)</li>
+<li>GUI: Computer Management → Disk Management → disk Properties → <b>Volumes</b> tab → Partition style</li>
+<li>Tools: DiskPart (Windows), Disk Utility (Mac), GNU Parted (Linux), Sleuth Kit <code>mmls</code>, or a hex editor</li>
+</ul>
+<h3>Linux boot</h3>
+<p>BIOS/POST → MBR → <b>boot loader</b> (e.g., GRUB) → <b>kernel</b> + <b>initrd</b> image (temporary RAM disk, linuxrc) → mounts real root file system → <b>init</b> process → system daemons.</p>
+<h3>Mac boot</h3>
+<p>EFI firmware initializes the platform → drivers and applications load → boot manager runs EFI OS loader (boot.efi) → boot services end and control passes to the OS (kernel, then launchd and user login).</p>
+
+<h2 id="win">7. Windows file systems</h2>
+<h3>FAT (File Allocation Table)</h3>
+<p>First file system of DOS/Windows; the table sits at the start of the volume and chains each file's clusters (directory entry → first cluster → FAT → next cluster → EOF).</p>
+<div class="tbl"><table>
+<tr><th>Version</th><th>Bytes per FAT entry</th><th>Cluster limit</th></tr>
+<tr><td>FAT12</td><td>1.5</td><td>Fewer than 4,087</td></tr>
+<tr><td>FAT16</td><td>2</td><td>4,087 – 65,526</td></tr>
+<tr><td>FAT32</td><td>4</td><td>65,526 – 268,435,456</td></tr>
+</table></div>
+<h3>NTFS (New Technology File System)</h3>
+<p>Default for the Windows NT family since <b>NT 3.1</b> (XP, Vista, 7, 8.1, 10, Server versions). Better metadata, performance, reliability, disk use. Architecture: MBR → boot sector → Ntldr → NTFS.sys / Ntoskrnl.exe.</p>
+<div class="tbl"><table>
+<tr><th>System file</th><th>Contains</th></tr>
+<tr><td>$mft</td><td>A record for every file (Master File Table)</td></tr>
+<tr><td>$mftmirr</td><td>Mirror of the MFT, for recovery</td></tr>
+<tr><td>$logfile</td><td>Used for recovery</td></tr>
+<tr><td>$bitmap</td><td>Map of used/free clusters</td></tr>
+<tr><td>$badclus</td><td>Bad clusters</td></tr>
+<tr><td>$boot</td><td>Volume bootstrap</td></tr>
+<tr><td>$volume</td><td>Volume name and version</td></tr>
+<tr><td>$attrdef</td><td>Attribute definitions</td></tr>
+<tr><td>$quota</td><td>Disk quota per user</td></tr>
+<tr><td>$upcase</td><td>Converts characters to uppercase Unicode</td></tr>
+</table></div>
+<h3>EFS (Encrypting File System)</h3>
+<ul>
+<li>Introduced in <b>NTFS 3.0</b>; file-level encryption</li>
+<li><b>Transparent</b> to the owner (no manual decrypting); unauthorized users are denied</li>
+<li>User sets the encryption attribute on files/folders</li>
+<li>Each file has a <b>File Encryption Key (FEK)</b>. The FEK is stored in the header: in the <b>Data Decryption Field</b> (encrypted with the owner's public key) and the <b>Data Recovery Field</b> (encrypted with a recovery agent's public key)</li>
+</ul>
+<h3>Sparse files</h3>
+<p>NTFS stores only the meaningful (non-zero) data. Example: a 17 GB file with 10 GB of zeros uses only <b>7 GB</b> on disk.</p>
+
+<h2 id="linux">8. Linux file systems</h2>
+<p><b>Architecture:</b> user applications → GNU C library (user space) → system call interface → <b>Virtual File System (VFS)</b> with inode and directory caches → individual file systems → buffer cache → device drivers (kernel space).</p>
+<h3>Filesystem Hierarchy Standard (FHS)</h3>
+<p>Everything sits under root <code>/</code>.</p>
+<div class="tbl"><table>
+<tr><th>Dir</th><th>Holds</th><th>Dir</th><th>Holds</th></tr>
+<tr><td>/bin</td><td>Essential commands (cat, ls, cp)</td><td>/opt</td><td>Add-on software</td></tr>
+<tr><td>/boot</td><td>Boot loader, kernels, initrd</td><td>/root</td><td>Root user's home</td></tr>
+<tr><td>/dev</td><td>Device files (/dev/null)</td><td>/proc</td><td>Virtual FS: process and kernel info</td></tr>
+<tr><td>/etc</td><td>Host configuration</td><td>/run</td><td>Running daemons, logged-in users</td></tr>
+<tr><td>/home</td><td>Users' home directories</td><td>/sbin</td><td>System binaries</td></tr>
+<tr><td>/lib</td><td>Libraries for /bin and /sbin</td><td>/srv</td><td>Data for services</td></tr>
+<tr><td>/media</td><td>Removable media mount points</td><td>/tmp</td><td>Temporary files</td></tr>
+<tr><td>/mnt</td><td>Temporarily mounted file systems</td><td>/usr, /var</td><td>Read-only user data; variable data (logs, spool)</td></tr>
+</table></div>
+<h3>The ext family</h3>
+<ul>
+<li><b>ext:</b> first Linux FS; fixed Minix limits (64 MB partitions, short names). Max partition <b>2 GB</b>, filenames <b>255</b> characters. No separate access, inode-modification and data-modification timestamps.</li>
+<li><b>ext2:</b> faster, extra timestamps; superblock field marks the FS <b>clean or dirty</b>. Weak points: corruption risk, <b>no journaling</b>. Layout: block groups, each with superblock, group descriptor, block bitmap, inode bitmap, inode table, data blocks.</li>
+<li><b>ext3:</b> ext2 + <b>journaling</b>. Convert with <code>/sbin/tune2fs -j &lt;partition&gt;</code>. Features: data integrity, speed, easy transition. Uses fsck for repair.</li>
+<li><b>ext4:</b> replaced ext3; kernel <b>2.6.19+</b>; most common. Features: bigger file system size, extents, multi-block allocation, persistent pre-allocation, delayed allocation, faster fsck, journal checksums, improved timestamps, backward compatibility. Uses meta block groups.</li>
+</ul>
+<div class="tip"><b>Journaling:</b> changes are written to a journal first, then applied, so the disk can be restored after a crash or power failure. Examples: ext3, ext4, ZFS, XFS.</div>
+
+<h2 id="mac">9. macOS file systems</h2>
+<ul>
+<li><b>UFS (UNIX File System):</b> from the Berkeley Fast File System (FFS); used by BSD variants (FreeBSD, NetBSD, OpenBSD), NeXTStep and Solaris</li>
+<li><b>HFS (Hierarchical File System):</b> Apple's original</li>
+<li><b>HFS+ (Mac OS Extended):</b> large files, Unicode names, used in iPods; efficient space, international filenames, can boot on non-Mac OSes</li>
+<li><b>APFS (Apple File System):</b> macOS 10.13 High Sierra and iOS 10.3 onward; for all Apple OSes. Two layers: <b>container layer</b> (volume metadata, encryption state, snapshots) and <b>file system layer</b> (file metadata, content, directories)</li>
+</ul>
+
+<h2 id="tools">10. File system analysis tools</h2>
+<ul>
+<li><b>Autopsy:</b> GUI platform built on The Sleuth Kit</li>
+<li><b>The Sleuth Kit (TSK):</b> command-line library/tools, examines file systems <b>non-intrusively</b>. Partitions: DOS, BSD, Mac, Sun slices, GPT. Images: raw (dd), Expert Witness (E01/EnCase), AFF. File systems: NTFS, FAT, ExFAT, UFS 1/2, ext2/3/4, HFS, ISO 9660, YAFFS2</li>
+<li><b>WinHex:</b> hex editor for forensics and data recovery, e.g., recovering deleted files from corrupt drives or camera memory cards</li>
+</ul>
+<div class="tip"><b>Remember:</b> always analyze a forensic image (.dd or .E01), never the original disk.</div>
+
+<h2 id="quiz">Quiz</h2>
+<div data-bank="ch3"></div>
+<footer>Based on DFE v1 Module 03 slides.</footer>
+</main>
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

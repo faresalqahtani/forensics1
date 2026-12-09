@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 1 · Computer Forensics Fundamentals</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Home</a><a class="on" href="chapter1.html">Ch 1</a><a href="chapter2.html">Ch 2</a><a href="chapter3.html">Ch 3</a><a href="chapter4.html">Ch 4</a><a href="chapter5.html">Ch 5</a><a href="final.html">Final exam</a></nav>
+<main>
+<h1>Chapter 1 · Computer Forensics Fundamentals</h1>
+<p class="sub">Module 01 · what forensics is, cybercrime, digital evidence, readiness, the investigator, and the law.</p>
+
+<div class="card toc">
+<a href="#what">1. What is computer forensics</a><br>
+<a href="#crime">2. Cybercrime</a><br>
+<a href="#evidence">3. Digital evidence</a><br>
+<a href="#rules">4. Rules of evidence</a><br>
+<a href="#ready">5. Forensic readiness</a><br>
+<a href="#role">6. The investigator</a><br>
+<a href="#law">7. Legal compliance</a><br>
+<a href="#quiz">Quiz</a>
+</div>
+
+<h2 id="what">1. What is computer forensics?</h2>
+<p>A set of methodical steps to <b>identify, gather, preserve, extract, interpret, document and present</b> evidence from computers, so the evidence is accepted in a legal or administrative proceeding.</p>
+<div class="tip"><b>Think of it as:</b> detective work, but the fingerprints are files, logs and memory.</div>
+<h3>Objectives</h3>
+<ul>
+<li>Identify, gather and preserve evidence of a cybercrime</li>
+<li>Gather it in a <b>forensically sound</b> way (nothing changed)</li>
+<li>Estimate the impact of the attack and the attacker's intent</li>
+<li>Minimize tangible and intangible losses</li>
+<li>Protect the organization from similar incidents</li>
+<li>Support prosecution of the attacker</li>
+</ul>
+<h3>Why it's needed</h3>
+<ul>
+<li>Keep IT systems and networks intact and running</li>
+<li>Track down attackers anywhere in the world</li>
+<li>Protect money and time</li>
+<li>Extract and interpret evidence that proves the attacker's actions in court</li>
+</ul>
+<h3>When it's used</h3>
+<ul>
+<li>Preparing for incidents (strengthen defenses, close loopholes)</li>
+<li>Deciding incident-response actions</li>
+<li>Copyright and intellectual property (IP) theft or misuse</li>
+<li>Estimating and minimizing damage in a company</li>
+<li>Setting security norms for forensic readiness</li>
+</ul>
+
+<h2 id="crime">2. Cybercrime</h2>
+<p><b>Cybercrime</b> = any illegal act involving a computing device, network, its systems or its applications.</p>
+<div class="tbl"><table>
+<tr><th>Insider (internal) attack</th><th>External attack</th></tr>
+<tr><td>By a trusted person with authorized access: current or former employees, business partners, contractors.</td><td>By an outsider trying to gain unauthorized access, using security loopholes or social engineering.</td></tr>
+</table></div>
+<h3>Examples</h3>
+<ul>
+<li><b>Espionage</b>: spying to get political/military/business information</li>
+<li><b>Phishing / spoofing</b>: pretending to be someone trusted</li>
+<li><b>IP theft</b>: stealing copyrights, trade secrets, patents</li>
+<li><b>Privilege escalation</b>: gaining higher access than allowed</li>
+<li><b>SQL (Structured Query Language) attack</b></li>
+<li><b>Data manipulation</b>: secretly changing data</li>
+<li><b>Denial of Service (DoS)</b></li>
+<li><b>Trojan horse</b></li>
+<li><b>Cyber defamation</b>: damaging statements about someone online</li>
+<li><b>Brute-force attack</b>: trying every password</li>
+<li><b>Cyberterrorism</b> and <b>cyberwarfare</b></li>
+</ul>
+<h3>Impact on an organization</h3>
+<ul>
+<li>Loss of <b>CIA</b>: confidentiality, integrity, availability</li>
+<li>Theft of sensitive data</li>
+<li>Sudden business disruption</li>
+<li>Loss of customer and stakeholder trust</li>
+<li>Reputational damage and huge financial loss</li>
+<li>Penalties for not complying with regulations</li>
+</ul>
+<div class="tip"><b>Note:</b> the module objectives also mention <b>Indicators of Compromise (IoCs)</b>: clues (unusual traffic, odd log-ins, unknown files, changed registry keys) that show a system may have been attacked. There's no dedicated slide, but know the term.</div>
+
+<h2 id="evidence">3. Digital evidence</h2>
+<p><b>Digital evidence</b> = any information of <b>probative value</b> (it helps prove something) that is stored or transmitted in digital form. It is <b>circumstantial</b> and <b>fragile</b>.</p>
+<div class="tip"><b>Locard's Exchange Principle:</b> anyone entering a crime scene takes something with them and leaves something behind. Attackers always leave traces.</div>
+<h3>Volatile vs non-volatile</h3>
+<div class="tbl"><table>
+<tr><th>Volatile (lost at power-off)</th><th>Non-volatile (stays on disk)</th></tr>
+<tr><td>System time, logged-on users, open files, network info, process info, process-to-port mapping, process memory, clipboard, service/driver info, command history</td><td>Hidden files, slack space, swap file, index.dat files, unallocated clusters, unused partitions, hidden partitions, registry settings, event logs</td></tr>
+</table></div>
+<h3>Roles of digital evidence (cases it helps with)</h3>
+<ul>
+<li>Identity theft</li>
+<li>Malicious attacks on computer systems</li>
+<li>Information leakage and unauthorized transmission of information</li>
+<li>Theft of commercial (trade) secrets</li>
+<li>Use or abuse of the Internet and abuse of systems</li>
+<li>Production of false documents and accounts</li>
+<li>Unauthorized encryption or password protection of documents</li>
+<li>Email communication between suspects or conspirators</li>
+</ul>
+<h3>Sources of potential evidence: files</h3>
+<ul>
+<li><b>User-created:</b> address books, databases, media (images, audio, video), documents, Internet bookmarks/favorites</li>
+<li><b>User-protected:</b> compressed, misnamed, encrypted, password-protected, hidden files, steganography</li>
+<li><b>Computer-created:</b> backups, logs, configuration files, printer spool files, cookies, swap files, system files, history files, temporary files</li>
+</ul>
+<h3>Sources of potential evidence: devices</h3>
+<div class="tbl"><table>
+<tr><th>Device</th><th>Where the evidence is</th></tr>
+<tr><td>Hard drive</td><td>Text, pictures, video, databases, programs</td></tr>
+<tr><td>Thumb drive</td><td>Text, graphics, images</td></tr>
+<tr><td>Memory card</td><td>Event logs, chat logs, text, images, browsing history</td></tr>
+<tr><td>Smart card, dongle, biometric scanner</td><td>The device itself, access level, configuration, permissions, user authentication info</td></tr>
+<tr><td>Answering machine</td><td>Voice recordings, deleted messages, last number called, memos, phone numbers</td></tr>
+<tr><td>Digital / surveillance camera</td><td>Images, video, sound, time and date stamps</td></tr>
+<tr><td>RAM / volatile storage</td><td>Main memory of the computer</td></tr>
+<tr><td>Handheld devices</td><td>Address book, calendar, documents, email, passwords, texts, voice messages</td></tr>
+<tr><td>LAN card / NIC</td><td>MAC address</td></tr>
+<tr><td>Routers, modems, hubs, switches</td><td>Routers: configuration files. Others: the devices themselves</td></tr>
+<tr><td>Network cables, connectors, servers</td><td>The devices themselves</td></tr>
+<tr><td>Printer</td><td>Usage logs, time/date, network identity, ink cartridges</td></tr>
+<tr><td>IoT and wearables</td><td>GPS, audio/video, cloud storage, sensors</td></tr>
+<tr><td>Removable media (tape, CD, DVD, Blu-ray)</td><td>The media itself</td></tr>
+<tr><td>Scanner</td><td>Marks on the scanner glass</td></tr>
+<tr><td>Telephones</td><td>Names, numbers, caller ID, appointments, messages</td></tr>
+<tr><td>Copiers</td><td>Documents, usage logs, time/date stamps</td></tr>
+<tr><td>Credit card skimmers</td><td>Card numbers, expiry dates, names, addresses</td></tr>
+<tr><td>Digital watches</td><td>Address book, notes, calendar, numbers, email</td></tr>
+<tr><td>Fax machines</td><td>Documents, numbers, film cartridge, send/receive logs</td></tr>
+<tr><td>GPS</td><td>Previous destinations, waypoints, routes, travel logs</td></tr>
+</table></div>
+
+<h2 id="rules">4. Rules of evidence</h2>
+<h3>The 5 basic rules (evidence must be…)</h3>
+<ol>
+<li><b>Understandable</b>: clear to the judges</li>
+<li><b>Admissible</b>: related to the fact being proved</li>
+<li><b>Authentic</b>: real, and properly related to the incident</li>
+<li><b>Reliable</b>: no doubt about its authenticity or truth</li>
+<li><b>Complete</b>: proves the attacker's actions or their innocence</li>
+</ol>
+<div class="tip"><b>Memory aid:</b> "U-A-A-R-C": <b>U</b>nderstand, <b>A</b>dmit, <b>A</b>uthentic, <b>R</b>eliable, <b>C</b>omplete.</div>
+<h3>Best Evidence Rule</h3>
+<p>The court prefers the <b>original</b> document, photo or recording. A duplicate is accepted only if the court finds a valid reason the original isn't produced.</p>
+<h3>Federal Rules of Evidence (USA)</h3>
+<p>Aim for fairness, no unjustified expense or delay, and growth of evidence law, so the truth is found and cases are decided justly.</p>
+<h3>SWGDE (Scientific Working Group on Digital Evidence)</h3>
+<ul>
+<li>1.1 Agencies must keep a written <b>SOP</b> (Standard Operating Procedure) document</li>
+<li>1.2 Management reviews SOPs <b>annually</b></li>
+<li>1.3 Procedures must be generally accepted or scientifically supported</li>
+<li>1.4 Keep written copies of technical procedures</li>
+<li>1.5 Use appropriate, effective hardware and software</li>
+<li>1.6 Record all activity (seizure, storage, examination, transfer) in writing</li>
+<li>1.7 Anything that could alter evidence must be done by <b>qualified people</b>, forensically soundly</li>
+</ul>
+<h3>ACPO principles (UK Association of Chief Police Officers)</h3>
+<ol>
+<li>Don't change data that may be relied on in court</li>
+<li>If original data must be accessed, the person must be competent and able to explain their actions</li>
+<li>Keep an <b>audit trail</b>, so an independent third party can repeat the process and get the same result</li>
+<li>The <b>case officer</b> is responsible for following the law and these principles</li>
+</ol>
+
+<h2 id="ready">5. Forensic readiness</h2>
+<p><b>Forensic readiness</b> = an organization's ability to use digital evidence well, in limited time and at minimal investigation cost.</p>
+<h3>Benefits</h3>
+<ul>
+<li>Fast, efficient investigation with minimal business disruption</li>
+<li>Protection against IP theft, fraud, extortion</li>
+<li>Structured evidence storage (cuts cost and time)</li>
+<li>Better cooperation with law enforcement</li>
+<li>Evidence the organization can use in its own defense</li>
+</ul>
+<h3>Readiness and business continuity</h3>
+<p>Readiness lets a business quickly find and replace affected components and keep running. It helps to:</p>
+<ul><li>Determine incidents quickly</li><li>Collect legally sound evidence and identify attackers</li><li>Use fewer resources</li><li>Recover quickly with less downtime</li><li>Gather evidence for insurance claims</li><li>Prosecute attackers and claim damages</li></ul>
+<p><b>Without readiness:</b> lost clients (reputation damage), system downtime, data manipulation/deletion/theft, and no legally sound evidence.</p>
+<h3>Forensic readiness planning steps</h3>
+<ol>
+<li>Identify the potential evidence needed for an incident</li>
+<li>Determine the sources of evidence</li>
+<li>Define a policy to extract evidence legally with minimal disruption</li>
+<li>Establish a policy to handle and store evidence securely</li>
+<li>Identify whether the incident needs a full/formal investigation</li>
+<li>Create a process for documenting the procedure</li>
+<li>Establish a legal advisory board</li>
+<li>Keep an incident response team ready</li>
+</ol>
+
+<h2 id="role">6. The forensic investigator</h2>
+<p><b>Why needed:</b> cybercrime investigation, sound evidence handling (an inexperienced person can make evidence inadmissible), and incident handling and response.</p>
+<h3>Responsibilities</h3>
+<ul>
+<li>Create an <b>image</b> of the original evidence without tampering</li>
+<li>Determine the extent of damage</li>
+<li>Recover data of investigative value and analyze it</li>
+<li>Prepare the analysis report</li>
+<li>Update the organization on attack methods and recovery techniques</li>
+<li>Guide the officials running the investigation</li>
+<li>Testify in court</li>
+</ul>
+<h3>What makes a good investigator</h3>
+<ul>
+<li>Interviewing skills (client/victim, witnesses, suspects)</li>
+<li>Excellent writing, analytical and communication skills</li>
+<li>Knows more than one platform: Windows, Mac, Linux</li>
+<li>Knows varied hardware, software and technologies</li>
+<li>Stays updated on new methods and forensic technology</li>
+<li>Keeps contacts with computing, networking and investigating professionals</li>
+<li>Knows the laws relevant to the case</li>
+</ul>
+
+<h2 id="law">7. Legal compliance</h2>
+<p>Legal compliance makes sure the evidence collected and analyzed is <b>admissible in court</b>.</p>
+<div class="tbl"><table>
+<tr><th>Law / standard</th><th>What it covers</th></tr>
+<tr><td>GLBA (Gramm-Leach-Bliley Act)</td><td>US: protecting customers' financial information</td></tr>
+<tr><td>ECPA (Electronic Communications Privacy Act)</td><td>US: protects electronic communications from interception</td></tr>
+<tr><td>FISMA 2014 (Federal Information Security Modernization Act)</td><td>US: security of federal information systems</td></tr>
+<tr><td>GDPR (General Data Protection Regulation)</td><td>EU: personal data and privacy</td></tr>
+<tr><td>HIPAA 1996 (Health Insurance Portability and Accountability Act)</td><td>US: patient health information</td></tr>
+<tr><td>Data Protection Act 2018</td><td>UK: personal data</td></tr>
+<tr><td>PCI DSS (Payment Card Industry Data Security Standard)</td><td>Card payment data</td></tr>
+<tr><td>SOX 2002 (Sarbanes-Oxley Act)</td><td>US: public companies' financial records and reporting</td></tr>
+</table></div>
+<h3>Other laws by country</h3>
+<div class="tbl"><table>
+<tr><th>Country</th><th>Law</th></tr>
+<tr><td>United States</td><td>Foreign Intelligence Surveillance Act; Protect America Act 2007; Privacy Act 1974; National Information Infrastructure Protection Act 1996; Computer Security Act 1987; Freedom of Information Act (FOIA)</td></tr>
+<tr><td>United Kingdom</td><td>Regulation of Investigatory Powers Act 2000</td></tr>
+<tr><td>Australia</td><td>Cybercrime Act 2001; Information Privacy Act 2014</td></tr>
+<tr><td>India</td><td>Information Technology Act</td></tr>
+<tr><td>Germany</td><td>Section 202a Data Espionage; 303a Alteration of Data; 303b Computer Sabotage</td></tr>
+<tr><td>Italy</td><td>Penal Code Article 615 ter</td></tr>
+<tr><td>Canada</td><td>Criminal Code Section 342.1</td></tr>
+<tr><td>Singapore</td><td>Computer Misuse Act</td></tr>
+<tr><td>Belgium</td><td>Computer hacking law</td></tr>
+<tr><td>Brazil</td><td>Unauthorized modification or alteration of the information system</td></tr>
+<tr><td>Philippines</td><td>Data Privacy Act 2012</td></tr>
+<tr><td>Hong Kong</td><td>Cap. 486 Personal Data (Privacy) Ordinance</td></tr>
+</table></div>
+
+<h2 id="quiz">Quiz</h2>
+<div data-bank="ch1"></div>
+<footer>Based on DFE v1 Module 01 slides.</footer>
+</main>
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

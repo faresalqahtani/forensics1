@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 2 · Forensics Investigation Process</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Home</a><a href="chapter1.html">Ch 1</a><a class="on" href="chapter2.html">Ch 2</a><a href="chapter3.html">Ch 3</a><a href="chapter4.html">Ch 4</a><a href="chapter5.html">Ch 5</a><a href="final.html">Final exam</a></nav>
+<main>
+<h1>Chapter 2 · Computer Forensics Investigation Process</h1>
+<p class="sub">Module 02 · the three phases: before, during and after the investigation.</p>
+
+<div class="card toc">
+<a href="#process">1. The process and its phases</a><br>
+<a href="#pre">2. Pre-investigation</a><br>
+<a href="#method">3. The 8-step methodology</a><br>
+<a href="#scene">4. Scene, search, preservation</a><br>
+<a href="#analysis">5. Acquisition and analysis</a><br>
+<a href="#post">6. Reporting and testifying</a><br>
+<a href="#quiz">Quiz</a>
+</div>
+
+<h2 id="process">1. The forensic investigation process</h2>
+<p>A methodical approach to <b>investigate, seize and analyze</b> digital evidence, and manage the case from search and seizure to reporting the result.</p>
+<h3>Why following the process matters</h3>
+<ul>
+<li>Digital evidence is fragile, so strict guidelines protect its integrity</li>
+<li>The process must follow local laws and precedents; any deviation can expose the whole investigation</li>
+<li>Steps must be <b>repeatable and well documented</b>, so every analysis gives the same findings; otherwise findings can be thrown out under cross-examination</li>
+</ul>
+<h3>Three phases</h3>
+<div class="tbl"><table>
+<tr><th>Phase</th><th>What happens</th></tr>
+<tr><td><b>Pre-investigation</b></td><td>Before the real work: set up the lab, build a workstation, develop a toolkit, set up the team, get approval from the relevant authority</td></tr>
+<tr><td><b>Investigation</b></td><td>The main phase: acquire, preserve and analyze evidence to find the source of the crime and the perpetrator</td></tr>
+<tr><td><b>Post-investigation</b></td><td>Document all actions and findings; the report must be clear to its audience and give adequate, acceptable evidence</td></tr>
+</table></div>
+
+<h2 id="pre">2. Pre-investigation: lab, team, tools</h2>
+<p>A <b>Computer Forensics Lab (CFL)</b> houses the instruments, software, hardware and workstations needed for an investigation.</p>
+<h3>Lab considerations</h3>
+<ul>
+<li><b>Planning and budget:</b> expected number of cases, type of investigations, manpower, equipment and software</li>
+<li><b>Physical and structural design:</b> lab size, access to essential services, space for work area and evidence storage, heating/ventilation/air-conditioning (HVAC)</li>
+<li><b>Work area:</b> workstations, ambience, Internet/network/communication lines, lighting and emergency power</li>
+<li><b>Physical security:</b> electronic sign-in, intrusion alarms, fire suppression</li>
+<li><b>Human resources:</b> number of personnel, training and certification</li>
+<li><b>Licensing:</b> <b>ASCLD/LAB</b> accreditation and <b>ISO/IEC 17025</b> accreditation</li>
+</ul>
+<h3>Building the team</h3>
+<ul>
+<li>Keep the team <b>small</b> (confidentiality, no leaks)</li>
+<li>Assign responsibilities; make sure everyone has clearance and authorization</li>
+<li>Choose <b>one technical lead</b></li>
+</ul>
+<div class="tbl"><table>
+<tr><th>Role</th><th>Job</th></tr>
+<tr><td>Photographer</td><td>Photographs the scene and evidence</td></tr>
+<tr><td>Incident Responder</td><td>Takes measures when an incident occurs</td></tr>
+<tr><td>Incident Analyzer</td><td>Analyzes incidents based on how they occurred</td></tr>
+<tr><td>Evidence Examiner / Investigator</td><td>Examines evidence and sorts the useful parts</td></tr>
+<tr><td>Evidence Documenter</td><td>Documents all evidence and phases</td></tr>
+<tr><td>Evidence Manager</td><td>Manages evidence so it stays admissible</td></tr>
+<tr><td>Evidence Witness</td><td>Gives a formal opinion (testimony) in court</td></tr>
+<tr><td>Attorney</td><td>Gives legal advice</td></tr>
+</table></div>
+<h3>Hardware</h3>
+<ul>
+<li>Two or more forensic workstations with good CPU and RAM</li>
+<li>Specialized cables, write-blockers, drive duplicators</li>
+<li>Archive and restore devices, media sterilization systems</li>
+<li>Hardware toolkits: Paraben's First Responder Bundle, DeepSpar Disk Imager, FRED forensic workstation</li>
+</ul>
+<h3>Software</h3>
+<ul>
+<li>Operating systems, data discovery tools, acquisition tools, data analyzers</li>
+<li>Data recovery and password-cracking tools</li>
+<li>File viewers (images/graphics), file type conversion tools</li>
+<li>Security and utility software</li>
+<li>Forensic tools such as Wireshark and AccessData FTK</li>
+</ul>
+
+<h2 id="method">3. The 8-step investigation methodology</h2>
+<ol>
+<li>Documenting the electronic crime scene</li>
+<li>Search and seizure</li>
+<li>Evidence preservation</li>
+<li>Data acquisition</li>
+<li>Data analysis</li>
+<li>Case analysis</li>
+<li>Reporting</li>
+<li>Testifying as an expert witness</li>
+</ol>
+<div class="tip"><b>Memory aid:</b> "<b>D</b>on't <b>S</b>top <b>P</b>reserving; <b>A</b>cquire, <b>A</b>nalyze, <b>A</b>nalyze, <b>R</b>eport, <b>T</b>estify." (Document, Search, Preserve, Acquire, Data analysis, Case analysis, Report, Testify.)</div>
+
+<h2 id="scene">4. Scene, search and preservation</h2>
+<h3>Step 1 · Documenting the electronic crime scene</h3>
+<p>Keeps a record of every process used to identify, extract, analyze and preserve evidence.</p>
+<ul>
+<li>Note the position of the system and other equipment</li>
+<li>Note related or hard-to-find electronic components</li>
+<li>Record the state of each device, including its <b>power status</b> (on/off)</li>
+</ul>
+<h3>Step 2 · Search and seizure</h3>
+<p>Sub-steps: plan the search and seizure → seek consent → get witness signatures → get a warrant → collect incident information → secure and evaluate the scene → initial search → seize evidence. Then deal with: powered-on computers, powered-off computers, networked computers, the OS shutdown procedure, and mobiles/handheld devices.</p>
+<p><b>The search and seizure plan contains:</b></p>
+<ul>
+<li>Description of the incident; case name or title</li>
+<li>Location of the incident</li>
+<li>Details of equipment to be seized</li>
+<li>Search and seizure type: <b>overt</b> (open) or <b>covert</b> (secret)</li>
+<li>Approval from local management; extent of authority to search</li>
+<li>Applicable controls and regulations</li>
+<li>Health and safety precautions</li>
+<li>Creating a <b>chain of custody</b> document</li>
+</ul>
+<h3>Step 3 · Evidence preservation</h3>
+<p>Handle and document evidence so it stays <b>free of contamination</b>. Seized evidence is isolated, secured, transported and preserved in its true state.</p>
+<ul>
+<li>Tools: the project <b>logbook</b>, a <b>unique tag</b> on each item, a <b>chain of custody record</b></li>
+<li>At every transfer, <b>both sender and receiver</b> record the date and time in the chain of custody record</li>
+</ul>
+
+<h2 id="analysis">5. Acquisition and analysis</h2>
+<h3>Step 4 · Data acquisition</h3>
+<ul>
+<li>Imaging or collecting data from media according to standards</li>
+<li>One of the <b>most critical</b> steps: improper acquisition can alter evidence and make it inadmissible</li>
+<li>The data must be verifiable, and the whole process auditable and acceptable to the court (full detail in Chapter 4)</li>
+</ul>
+<h3>Step 5 · Data analysis</h3>
+<p>Examining, identifying, separating, converting and modeling data to isolate useful information.</p>
+<ul>
+<li>Analyze file content, creation/modification date and time, users linked to the file, and its physical location</li>
+<li><b>Timeline generation</b></li>
+<li>Identify the <b>root cause</b></li>
+<li>Techniques depend on the case scope or the client's needs</li>
+</ul>
+<h3>Step 6 · Case analysis</h3>
+<p>Relate the evidence to the case details to understand how the incident happened and decide next actions:</p>
+<ul>
+<li>Explore other sources, e.g., host data, network service logs</li>
+<li>Interview people for aliases, email accounts, ISP used, names, network configuration, system logs, passwords</li>
+<li>Consider items out of the original scope, e.g., laminators, check paper, scanners, printers in a fraud case, or digital cameras</li>
+</ul>
+
+<h2 id="post">6. Post-investigation: reporting and testifying</h2>
+<h3>Gathering and organizing information</h3>
+<ol>
+<li>Gather all notes from every phase</li>
+<li>Identify the facts that support the conclusions</li>
+<li>List all evidence to submit with the report</li>
+<li>List the conclusions</li>
+<li>Organize and classify everything into a concise, accurate report</li>
+</ol>
+<h3>Step 7 · A good report</h3>
+<ul>
+<li>Clear, concise, written for the right audience</li>
+<li>Accurately describes the incident</li>
+<li>Technically sound and understandable</li>
+<li>Logically structured so information is easy to find</li>
+<li>Withstands legal inspection and follows local laws</li>
+</ul>
+<h3>Report template</h3>
+<div class="tbl"><table>
+<tr><th>Section</th><th>Contents</th></tr>
+<tr><td>Executive summary</td><td>Case number; names and Social Security Numbers of authors, investigators, examiners; purpose; significant findings; signature analysis</td></tr>
+<tr><td>Investigation objectives</td><td>&nbsp;</td></tr>
+<tr><td>Details of the incident</td><td>When it allegedly occurred; when it was reported; who reported it</td></tr>
+<tr><td>Investigation process</td><td>Date assigned; investigators allotted; nature of the claim and information provided</td></tr>
+<tr><td>Evidence information</td><td>Location; list of evidence; tools used to collect it; how it was preserved</td></tr>
+<tr><td>Evaluation and analysis</td><td>Initial evaluation; techniques; analysis (tools); relevant findings</td></tr>
+<tr><td>Supporting files</td><td>Attachments and appendices; full paths of important files; expert reviews and opinion</td></tr>
+<tr><td>Other supporting details</td><td>Attacker's methodology; user's applications and Internet activity; recommendations</td></tr>
+</table></div>
+<h3>Step 8 · Testifying as an expert witness</h3>
+<p>Presenting digital evidence needs knowledge of specialized, changing technology. Prepare the witness for normal trial procedures. In court:</p>
+<ol>
+<li>The attorney introduces the expert witness</li>
+<li>The opposing counsel may try to discredit the expert</li>
+<li>The attorney leads the expert through the evidence</li>
+<li>The opposing counsel cross-examines</li>
+</ol>
+
+<h2 id="quiz">Quiz</h2>
+<div data-bank="ch2"></div>
+<footer>Based on DFE v1 Module 02 slides.</footer>
+</main>
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
